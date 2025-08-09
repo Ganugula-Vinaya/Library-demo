@@ -1,0 +1,29 @@
+<div class="book-list-container">
+  <input class="search" placeholder="Search by title..." [(ngModel)]="searchTerm" />
+
+  <div class="cards">
+    <div class="book-card"
+         *ngFor="let book of filteredBooks()"
+         [ngClass]="{ 'checked-out': !book.available, 'new-arrival': book.newArrival }"
+         [appHoverHighlight]="{ backgroundColor: '#fbfbfb', scaleFactor: 1.02 }">
+
+      <div class="book-header">
+        <h3 class="title">{{ book.title }}</h3>
+
+        <div class="badges">
+          <span class="badge red" *ngIf="!book.available">Checked Out</span>
+          <span class="badge gold" *ngIf="book.newArrival">New Arrival</span>
+        </div>
+      </div>
+
+      <p class="desc">{{ book.description }}</p>
+      <p>By {{book.author}}</p>
+
+      <div class="meta">
+        <div class="price">{{ book.price | priceFormat }}</div>
+        <button class="borrow-btn" [disabled]="!book.available">Borrow</button>
+      </div>
+    </div>
+  </div>
+</div>
+
